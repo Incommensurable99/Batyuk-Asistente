@@ -1,7 +1,8 @@
-
 from fastapi import FastAPI
 
-# Crear la aplicación FastAPI
+from backend.app.routes.chat import router as chat_router
+
+
 app = FastAPI(
     title="Batyuk AI Assistant",
     description="AI-powered WhatsApp assistant for e-commerce",
@@ -9,7 +10,6 @@ app = FastAPI(
 )
 
 
-# Endpoint principal
 @app.get("/")
 async def root():
     return {
@@ -18,7 +18,6 @@ async def root():
     }
 
 
-# Endpoint para comprobar el estado del servidor
 @app.get("/health")
 async def health_check():
     return {
@@ -26,3 +25,7 @@ async def health_check():
         "project": "Batyuk AI Assistant",
         "version": "1.0.0"
     }
+
+
+# Register chat routes
+app.include_router(chat_router)
