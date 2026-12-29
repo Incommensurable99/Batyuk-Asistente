@@ -10,7 +10,7 @@ router = APIRouter(prefix="/chat", tags=["Chat"])
 @router.post("/", response_model=MessageResponse)
 async def chat(message: MessageRequest):
 
-    bot_response = generate_response(message.message)
+    bot_response = await generate_response(message.message)
 
     return MessageResponse(
         customer_id=message.customer_id,
